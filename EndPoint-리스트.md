@@ -250,14 +250,14 @@ curl --location 'http://localhost:8080/auth/login' \
             <td>공지사항 추가</td>
         </tr>
         <tr>
-            <td><code></code></td>
-            <td><code></code></td>
-            <td></td>
+            <td><code>PUT</code></td>
+            <td><code>/</code></td>
+            <td>공지사항 게시물 수정</td>
         </tr>
         <tr>
-            <td><code></code></td>
-            <td><code></code></td>
-            <td></td>
+            <td><code>DELETE</code></td>
+            <td><code>/{noticeArticleId}</code></td>
+            <td>공지사항 게시물 삭제</td>
         </tr>
     </tbody>
 </table>
@@ -459,8 +459,7 @@ curl --location 'http://localhost:8080/notice/1' \
 ```
 
 
-#### Response Body
-###### Example
+#### Response Example
 ```json
 {
     "createAt": "2023-09-20 01:00:00",
@@ -500,6 +499,10 @@ curl --location 'http://localhost:8080/notice/1' \
 ```
 
 ### 공지사항 추가
+
+> [!WARNING] 
+> 해당 기능은 관리자 사용자의 JWT토큰이 필수입니다.
+
 #### Request Example
 ```shell
 curl --location 'http://localhost:8080/notice' \
@@ -517,6 +520,10 @@ curl --location 'http://localhost:8080/notice' \
 ```
 
 ### 공지사항 수정
+
+> [!WARNING] 
+> 해당 기능은 관리자 사용자의 JWT토큰이 필수입니다.
+
 #### Request Example
 ```shell
 curl --location --request PUT 'http://localhost:8080/notice' \
@@ -538,6 +545,9 @@ curl --location --request PUT 'http://localhost:8080/notice' \
 ```
 
 ### 공지사항 삭제
+> [!WARNING] 
+> 해당 기능은 관리자 사용자의 JWT토큰이 필수입니다.
+
 #### Request Example
 ```shell
 curl --location --request DELETE 'http://localhost:8080/notice/50' \
@@ -551,7 +561,6 @@ curl --location --request DELETE 'http://localhost:8080/notice/50' \
 ## Admin
 > [!NOTE]
 > 관리자 기능의 EndPoint 입니다.
-
 
 <table>
     <thead>
