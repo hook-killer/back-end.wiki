@@ -48,14 +48,14 @@
             <td></td>
         </tr>
         <tr>
-            <td><code></code></td>
-            <td><code></code></td>
-            <td></td>
+            <td><code>POST</code></td>
+            <td><code>/register</code></td>
+            <td>사용자 회원가입</td>
         </tr>
         <tr>
-            <td><code></code></td>
-            <td><code></code></td>
-            <td></td>
+            <td><code>POST</code></td>
+            <td><code>/login</code></td>
+            <td>로그인</td>
         </tr>
         <tr>
             <td><code></code></td>
@@ -96,6 +96,53 @@
     </tbody>
 </table>
 
+### 사용자 회원가입
+#### Request Example
+```shell
+curl --location 'http://localhost:8080/auth/register' \
+--header 'Content-Type: application/json' \
+--data-raw '{
+    "email" : "test@test.com",
+    "nickName" : "적셔", 
+    "password" : "11111111",
+    "role" : "USER"
+}'
+```
+
+#### Response
+```shell
+{
+    "createAt": "2023-10-17 08:55:42",
+    "updateAt": "2023-10-17 08:55:42",
+    "id": 3,
+    "email": "test@test.com",
+    "password": "$2a$10$dGUjr0mYEzEl55j8J0eJdeGHtPtIYENiQj04hVrscU37bySJl4Bla",
+    "nickName": "적셔",
+    "thumbnail": null,
+    "role": "USER",
+    "oauthInfo": null,
+    "status": null,
+    "loginType": "DEFAULT"
+}
+```
+
+### 로그인
+#### Request Example
+```shell
+curl --location 'http://localhost:8080/auth/login' \
+--header 'Content-Type: application/json' \
+--data-raw '{
+    "email" : "admin@test.com",
+    "password" : "11111111"
+}'
+```
+
+#### Response Example
+```json
+{
+    "token": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiIxIiwiaWF0IjoxNjk3NTMzMjc2LCJleHAiOjE2OTc1NjkyNzYsImlzcyI6Imhvb2traWxsZXIiLCJ0eXBlIjoiQUNDRVNTX1RPS0VOIiwicm9sZSI6IkFETUlOIn0.ys5w2OBBcScP-yWnHn9-_RDgHlvCuQU5Apkp9gK9J0YfZG2Ckueg4B-4Q5xOQTu3-hjOVtQSHgtCw-54-CU5Rg"
+}
+```
 
 ## Article
 > [!NOTE]
