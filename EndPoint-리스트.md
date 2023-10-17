@@ -245,9 +245,9 @@ curl --location 'http://localhost:8080/auth/login' \
             <td>공지사항 게시물 상세조회</td>
         </tr>
         <tr>
-            <td><code></code></td>
-            <td><code></code></td>
-            <td></td>
+            <td><code>POST</code></td>
+            <td><code>/</code></td>
+            <td>공지사항 추가</td>
         </tr>
         <tr>
             <td><code></code></td>
@@ -499,6 +499,54 @@ curl --location 'http://localhost:8080/notice/1' \
 }
 ```
 
+### 공지사항 추가
+#### Request Example
+```shell
+curl --location 'http://localhost:8080/notice' \
+--header 'Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiIxIiwiaWF0IjoxNjk3NTMzMjc2LCJleHAiOjE2OTc1NjkyNzYsImlzcyI6Imhvb2traWxsZXIiLCJ0eXBlIjoiQUNDRVNTX1RPS0VOIiwicm9sZSI6IkFETUlOIn0.ys5w2OBBcScP-yWnHn9-_RDgHlvCuQU5Apkp9gK9J0YfZG2Ckueg4B-4Q5xOQTu3-hjOVtQSHgtCw-54-CU5Rg' \
+--header 'Content-Type: application/json' \
+--data '{
+    "language" : "KO",
+    "title" : "응애응애",
+    "content" : "<div>응애응애응애 너무 일이 많아요</div>"
+}'
+```
+
+#### Response Example
+```json
+```
+
+### 공지사항 수정
+#### Request Example
+```shell
+curl --location --request PUT 'http://localhost:8080/notice' \
+--header 'Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiIxIiwiaWF0IjoxNjk3NTMzMjc2LCJleHAiOjE2OTc1NjkyNzYsImlzcyI6Imhvb2traWxsZXIiLCJ0eXBlIjoiQUNDRVNTX1RPS0VOIiwicm9sZSI6IkFETUlOIn0.ys5w2OBBcScP-yWnHn9-_RDgHlvCuQU5Apkp9gK9J0YfZG2Ckueg4B-4Q5xOQTu3-hjOVtQSHgtCw-54-CU5Rg' \
+--header 'Content-Type: application/json' \
+--data '{
+    "noticeArticleId" : 51,
+    "language" : "KO",
+    "orgTitle" : "응애응애",
+    "newTitle" : "일이 너무 많다고요 ㅠㅠ",
+    "orgContent" : "<div>응애응애응애 너무 일이 많아요</div>",
+    "newContent" : "<div>제발 엘라스틱서치 쓸수 있게 해주세요</div>"
+}'
+```
+
+#### Response Example
+```json
+
+```
+
+### 공지사항 삭제
+#### Request Example
+```shell
+curl --location --request DELETE 'http://localhost:8080/notice/50' \
+--header 'Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiIxIiwiaWF0IjoxNjk3NTMzMjc2LCJleHAiOjE2OTc1NjkyNzYsImlzcyI6Imhvb2traWxsZXIiLCJ0eXBlIjoiQUNDRVNTX1RPS0VOIiwicm9sZSI6IkFETUlOIn0.ys5w2OBBcScP-yWnHn9-_RDgHlvCuQU5Apkp9gK9J0YfZG2Ckueg4B-4Q5xOQTu3-hjOVtQSHgtCw-54-CU5Rg'
+```
+
+#### Response Example
+```json
+```
 
 ## Admin
 > [!NOTE]
