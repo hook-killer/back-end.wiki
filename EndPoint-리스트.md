@@ -1,12 +1,15 @@
 # EndPoint
 
 ## 개요
+
 > [!NOTE]
 > 해당 페이지는 이 프로젝트에서 작성된 EndPoint를 기록하였습니다.
 
 ## Infra
+
 > [!NOTE]
 > Infra를 위한 Endpoint입니다
+
 <table>
     <thead>
         <tr>
@@ -26,8 +29,8 @@
     </tbody>
 </table>
 
-
 ## Auth
+
 > [!NOTE]
 > 인증 및 인가, 회원정보와 관련된 EndPoint 입니다
 
@@ -97,19 +100,22 @@
 </table>
 
 ### 사용자 회원가입
+
 #### Request Example
+
 ```shell
 curl --location 'http://localhost:8080/auth/register' \
 --header 'Content-Type: application/json' \
 --data-raw '{
     "email" : "test@test.com",
-    "nickName" : "적셔", 
+    "nickName" : "적셔",
     "password" : "11111111",
     "role" : "USER"
 }'
 ```
 
 #### Response
+
 ```shell
 {
     "createAt": "2023-10-17 08:55:42",
@@ -127,7 +133,9 @@ curl --location 'http://localhost:8080/auth/register' \
 ```
 
 ### 로그인
+
 #### Request Example
+
 ```shell
 curl --location 'http://localhost:8080/auth/login' \
 --header 'Content-Type: application/json' \
@@ -138,13 +146,15 @@ curl --location 'http://localhost:8080/auth/login' \
 ```
 
 #### Response Example
+
 ```json
 {
-    "token": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiIxIiwiaWF0IjoxNjk3NTMzMjc2LCJleHAiOjE2OTc1NjkyNzYsImlzcyI6Imhvb2traWxsZXIiLCJ0eXBlIjoiQUNDRVNTX1RPS0VOIiwicm9sZSI6IkFETUlOIn0.ys5w2OBBcScP-yWnHn9-_RDgHlvCuQU5Apkp9gK9J0YfZG2Ckueg4B-4Q5xOQTu3-hjOVtQSHgtCw-54-CU5Rg"
+  "token": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiIxIiwiaWF0IjoxNjk3NTMzMjc2LCJleHAiOjE2OTc1NjkyNzYsImlzcyI6Imhvb2traWxsZXIiLCJ0eXBlIjoiQUNDRVNTX1RPS0VOIiwicm9sZSI6IkFETUlOIn0.ys5w2OBBcScP-yWnHn9-_RDgHlvCuQU5Apkp9gK9J0YfZG2Ckueg4B-4Q5xOQTu3-hjOVtQSHgtCw-54-CU5Rg"
 }
 ```
 
 ## Article
+
 > [!NOTE]
 > 게시물과 연관된 Endpoint리스트 입니다.
 
@@ -220,6 +230,7 @@ curl --location 'http://localhost:8080/auth/login' \
 </table>
 
 ## Notice
+
 > [!NOTE]
 > 공지사항기능의 EndPoint 입니다.
 
@@ -263,194 +274,198 @@ curl --location 'http://localhost:8080/auth/login' \
 </table>
 
 ### 공지사항 게시물 리스트 조회
+
 #### Request Example
+
 ```shell
 curl --location 'http://localhost:8080/notice?page=0&articleLimit=5' \
 --header 'language: KO'
 ```
 
 #### Response Example
+
 ```json
 [
-    {
-        "createAt": null,
-        "updateAt": null,
-        "id": 50,
-        "language": "KO",
-        "status": "PUBLIC",
-        "createdUser": {
-            "createAt": "2023-10-17 08:03:36",
-            "updateAt": "2023-10-17 08:03:36",
-            "id": 1,
-            "email": "admin@test.com",
-            "password": "11111111",
-            "nickName": "관리자",
-            "thumbnail": null,
-            "role": "ADMIN",
-            "oauthInfo": null,
-            "status": null,
-            "loginType": null
-        },
-        "updatedUser": {
-            "createAt": "2023-10-17 08:03:36",
-            "updateAt": "2023-10-17 08:03:36",
-            "id": 1,
-            "email": "admin@test.com",
-            "password": "11111111",
-            "nickName": "관리자",
-            "thumbnail": null,
-            "role": "ADMIN",
-            "oauthInfo": null,
-            "status": null,
-            "loginType": null
-        },
-        "content": null,
-        "title": "title50"
+  {
+    "createAt": null,
+    "updateAt": null,
+    "id": 50,
+    "language": "KO",
+    "status": "PUBLIC",
+    "createdUser": {
+      "createAt": "2023-10-17 08:03:36",
+      "updateAt": "2023-10-17 08:03:36",
+      "id": 1,
+      "email": "admin@test.com",
+      "password": "11111111",
+      "nickName": "관리자",
+      "thumbnail": null,
+      "role": "ADMIN",
+      "oauthInfo": null,
+      "status": null,
+      "loginType": null
     },
-    {
-        "createAt": null,
-        "updateAt": null,
-        "id": 49,
-        "language": "KO",
-        "status": "PUBLIC",
-        "createdUser": {
-            "createAt": "2023-10-17 08:03:36",
-            "updateAt": "2023-10-17 08:03:36",
-            "id": 1,
-            "email": "admin@test.com",
-            "password": "11111111",
-            "nickName": "관리자",
-            "thumbnail": null,
-            "role": "ADMIN",
-            "oauthInfo": null,
-            "status": null,
-            "loginType": null
-        },
-        "updatedUser": {
-            "createAt": "2023-10-17 08:03:36",
-            "updateAt": "2023-10-17 08:03:36",
-            "id": 1,
-            "email": "admin@test.com",
-            "password": "11111111",
-            "nickName": "관리자",
-            "thumbnail": null,
-            "role": "ADMIN",
-            "oauthInfo": null,
-            "status": null,
-            "loginType": null
-        },
-        "content": null,
-        "title": "title49"
+    "updatedUser": {
+      "createAt": "2023-10-17 08:03:36",
+      "updateAt": "2023-10-17 08:03:36",
+      "id": 1,
+      "email": "admin@test.com",
+      "password": "11111111",
+      "nickName": "관리자",
+      "thumbnail": null,
+      "role": "ADMIN",
+      "oauthInfo": null,
+      "status": null,
+      "loginType": null
     },
-    {
-        "createAt": null,
-        "updateAt": null,
-        "id": 48,
-        "language": "KO",
-        "status": "PUBLIC",
-        "createdUser": {
-            "createAt": "2023-10-17 08:03:36",
-            "updateAt": "2023-10-17 08:03:36",
-            "id": 1,
-            "email": "admin@test.com",
-            "password": "11111111",
-            "nickName": "관리자",
-            "thumbnail": null,
-            "role": "ADMIN",
-            "oauthInfo": null,
-            "status": null,
-            "loginType": null
-        },
-        "updatedUser": {
-            "createAt": "2023-10-17 08:03:36",
-            "updateAt": "2023-10-17 08:03:36",
-            "id": 1,
-            "email": "admin@test.com",
-            "password": "11111111",
-            "nickName": "관리자",
-            "thumbnail": null,
-            "role": "ADMIN",
-            "oauthInfo": null,
-            "status": null,
-            "loginType": null
-        },
-        "content": null,
-        "title": "title48"
+    "content": null,
+    "title": "title50"
+  },
+  {
+    "createAt": null,
+    "updateAt": null,
+    "id": 49,
+    "language": "KO",
+    "status": "PUBLIC",
+    "createdUser": {
+      "createAt": "2023-10-17 08:03:36",
+      "updateAt": "2023-10-17 08:03:36",
+      "id": 1,
+      "email": "admin@test.com",
+      "password": "11111111",
+      "nickName": "관리자",
+      "thumbnail": null,
+      "role": "ADMIN",
+      "oauthInfo": null,
+      "status": null,
+      "loginType": null
     },
-    {
-        "createAt": null,
-        "updateAt": null,
-        "id": 47,
-        "language": "KO",
-        "status": "PUBLIC",
-        "createdUser": {
-            "createAt": "2023-10-17 08:03:36",
-            "updateAt": "2023-10-17 08:03:36",
-            "id": 1,
-            "email": "admin@test.com",
-            "password": "11111111",
-            "nickName": "관리자",
-            "thumbnail": null,
-            "role": "ADMIN",
-            "oauthInfo": null,
-            "status": null,
-            "loginType": null
-        },
-        "updatedUser": {
-            "createAt": "2023-10-17 08:03:36",
-            "updateAt": "2023-10-17 08:03:36",
-            "id": 1,
-            "email": "admin@test.com",
-            "password": "11111111",
-            "nickName": "관리자",
-            "thumbnail": null,
-            "role": "ADMIN",
-            "oauthInfo": null,
-            "status": null,
-            "loginType": null
-        },
-        "content": null,
-        "title": "title47"
+    "updatedUser": {
+      "createAt": "2023-10-17 08:03:36",
+      "updateAt": "2023-10-17 08:03:36",
+      "id": 1,
+      "email": "admin@test.com",
+      "password": "11111111",
+      "nickName": "관리자",
+      "thumbnail": null,
+      "role": "ADMIN",
+      "oauthInfo": null,
+      "status": null,
+      "loginType": null
     },
-    {
-        "createAt": null,
-        "updateAt": null,
-        "id": 46,
-        "language": "KO",
-        "status": "PUBLIC",
-        "createdUser": {
-            "createAt": "2023-10-17 08:03:36",
-            "updateAt": "2023-10-17 08:03:36",
-            "id": 1,
-            "email": "admin@test.com",
-            "password": "11111111",
-            "nickName": "관리자",
-            "thumbnail": null,
-            "role": "ADMIN",
-            "oauthInfo": null,
-            "status": null,
-            "loginType": null
-        },
-        "updatedUser": {
-            "createAt": "2023-10-17 08:03:36",
-            "updateAt": "2023-10-17 08:03:36",
-            "id": 1,
-            "email": "admin@test.com",
-            "password": "11111111",
-            "nickName": "관리자",
-            "thumbnail": null,
-            "role": "ADMIN",
-            "oauthInfo": null,
-            "status": null,
-            "loginType": null
-        },
-        "content": null,
-        "title": "title46"
-    }
+    "content": null,
+    "title": "title49"
+  },
+  {
+    "createAt": null,
+    "updateAt": null,
+    "id": 48,
+    "language": "KO",
+    "status": "PUBLIC",
+    "createdUser": {
+      "createAt": "2023-10-17 08:03:36",
+      "updateAt": "2023-10-17 08:03:36",
+      "id": 1,
+      "email": "admin@test.com",
+      "password": "11111111",
+      "nickName": "관리자",
+      "thumbnail": null,
+      "role": "ADMIN",
+      "oauthInfo": null,
+      "status": null,
+      "loginType": null
+    },
+    "updatedUser": {
+      "createAt": "2023-10-17 08:03:36",
+      "updateAt": "2023-10-17 08:03:36",
+      "id": 1,
+      "email": "admin@test.com",
+      "password": "11111111",
+      "nickName": "관리자",
+      "thumbnail": null,
+      "role": "ADMIN",
+      "oauthInfo": null,
+      "status": null,
+      "loginType": null
+    },
+    "content": null,
+    "title": "title48"
+  },
+  {
+    "createAt": null,
+    "updateAt": null,
+    "id": 47,
+    "language": "KO",
+    "status": "PUBLIC",
+    "createdUser": {
+      "createAt": "2023-10-17 08:03:36",
+      "updateAt": "2023-10-17 08:03:36",
+      "id": 1,
+      "email": "admin@test.com",
+      "password": "11111111",
+      "nickName": "관리자",
+      "thumbnail": null,
+      "role": "ADMIN",
+      "oauthInfo": null,
+      "status": null,
+      "loginType": null
+    },
+    "updatedUser": {
+      "createAt": "2023-10-17 08:03:36",
+      "updateAt": "2023-10-17 08:03:36",
+      "id": 1,
+      "email": "admin@test.com",
+      "password": "11111111",
+      "nickName": "관리자",
+      "thumbnail": null,
+      "role": "ADMIN",
+      "oauthInfo": null,
+      "status": null,
+      "loginType": null
+    },
+    "content": null,
+    "title": "title47"
+  },
+  {
+    "createAt": null,
+    "updateAt": null,
+    "id": 46,
+    "language": "KO",
+    "status": "PUBLIC",
+    "createdUser": {
+      "createAt": "2023-10-17 08:03:36",
+      "updateAt": "2023-10-17 08:03:36",
+      "id": 1,
+      "email": "admin@test.com",
+      "password": "11111111",
+      "nickName": "관리자",
+      "thumbnail": null,
+      "role": "ADMIN",
+      "oauthInfo": null,
+      "status": null,
+      "loginType": null
+    },
+    "updatedUser": {
+      "createAt": "2023-10-17 08:03:36",
+      "updateAt": "2023-10-17 08:03:36",
+      "id": 1,
+      "email": "admin@test.com",
+      "password": "11111111",
+      "nickName": "관리자",
+      "thumbnail": null,
+      "role": "ADMIN",
+      "oauthInfo": null,
+      "status": null,
+      "loginType": null
+    },
+    "content": null,
+    "title": "title46"
+  }
 ]
 ```
 
 ### 공지사항 게시물 상세조회(단건조회)
+
 #### Request Example
 
 ```shell
@@ -458,52 +473,53 @@ curl --location 'http://localhost:8080/notice/1' \
 --header 'language: KO'
 ```
 
-
 #### Response Example
+
 ```json
 {
-    "createAt": "2023-09-20 01:00:00",
-    "updateAt": "2023-09-21 01:00:00",
+  "createAt": "2023-09-20 01:00:00",
+  "updateAt": "2023-09-21 01:00:00",
+  "id": 1,
+  "language": "KO",
+  "status": "PUBLIC",
+  "createdUser": {
+    "createAt": "2023-10-17 08:03:36",
+    "updateAt": "2023-10-17 08:03:36",
     "id": 1,
-    "language": "KO",
-    "status": "PUBLIC",
-    "createdUser": {
-        "createAt": "2023-10-17 08:03:36",
-        "updateAt": "2023-10-17 08:03:36",
-        "id": 1,
-        "email": "admin@test.com",
-        "password": "11111111",
-        "nickName": "관리자",
-        "thumbnail": null,
-        "role": "ADMIN",
-        "oauthInfo": null,
-        "status": null,
-        "loginType": null
-    },
-    "updatedUser": {
-        "createAt": "2023-10-17 08:03:36",
-        "updateAt": "2023-10-17 08:03:36",
-        "id": 1,
-        "email": "admin@test.com",
-        "password": "11111111",
-        "nickName": "관리자",
-        "thumbnail": null,
-        "role": "ADMIN",
-        "oauthInfo": null,
-        "status": null,
-        "loginType": null
-    },
-    "content": "content1",
-    "title": "title1"
+    "email": "admin@test.com",
+    "password": "11111111",
+    "nickName": "관리자",
+    "thumbnail": null,
+    "role": "ADMIN",
+    "oauthInfo": null,
+    "status": null,
+    "loginType": null
+  },
+  "updatedUser": {
+    "createAt": "2023-10-17 08:03:36",
+    "updateAt": "2023-10-17 08:03:36",
+    "id": 1,
+    "email": "admin@test.com",
+    "password": "11111111",
+    "nickName": "관리자",
+    "thumbnail": null,
+    "role": "ADMIN",
+    "oauthInfo": null,
+    "status": null,
+    "loginType": null
+  },
+  "content": "content1",
+  "title": "title1"
 }
 ```
 
 ### 공지사항 추가
 
-> [!WARNING] 
+> [!WARNING]
 > 해당 기능은 관리자 사용자의 JWT토큰이 필수입니다.
 
 #### Request Example
+
 ```shell
 curl --location 'http://localhost:8080/notice' \
 --header 'Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiIxIiwiaWF0IjoxNjk3NTMzMjc2LCJleHAiOjE2OTc1NjkyNzYsImlzcyI6Imhvb2traWxsZXIiLCJ0eXBlIjoiQUNDRVNTX1RPS0VOIiwicm9sZSI6IkFETUlOIn0.ys5w2OBBcScP-yWnHn9-_RDgHlvCuQU5Apkp9gK9J0YfZG2Ckueg4B-4Q5xOQTu3-hjOVtQSHgtCw-54-CU5Rg' \
@@ -516,15 +532,18 @@ curl --location 'http://localhost:8080/notice' \
 ```
 
 #### Response Example
+
 ```json
+
 ```
 
 ### 공지사항 수정
 
-> [!WARNING] 
+> [!WARNING]
 > 해당 기능은 관리자 사용자의 JWT토큰이 필수입니다.
 
 #### Request Example
+
 ```shell
 curl --location --request PUT 'http://localhost:8080/notice' \
 --header 'Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiIxIiwiaWF0IjoxNjk3NTMzMjc2LCJleHAiOjE2OTc1NjkyNzYsImlzcyI6Imhvb2traWxsZXIiLCJ0eXBlIjoiQUNDRVNTX1RPS0VOIiwicm9sZSI6IkFETUlOIn0.ys5w2OBBcScP-yWnHn9-_RDgHlvCuQU5Apkp9gK9J0YfZG2Ckueg4B-4Q5xOQTu3-hjOVtQSHgtCw-54-CU5Rg' \
@@ -540,25 +559,31 @@ curl --location --request PUT 'http://localhost:8080/notice' \
 ```
 
 #### Response Example
+
 ```json
 
 ```
 
 ### 공지사항 삭제
-> [!WARNING] 
+
+> [!WARNING]
 > 해당 기능은 관리자 사용자의 JWT토큰이 필수입니다.
 
 #### Request Example
+
 ```shell
 curl --location --request DELETE 'http://localhost:8080/notice/50' \
 --header 'Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiIxIiwiaWF0IjoxNjk3NTMzMjc2LCJleHAiOjE2OTc1NjkyNzYsImlzcyI6Imhvb2traWxsZXIiLCJ0eXBlIjoiQUNDRVNTX1RPS0VOIiwicm9sZSI6IkFETUlOIn0.ys5w2OBBcScP-yWnHn9-_RDgHlvCuQU5Apkp9gK9J0YfZG2Ckueg4B-4Q5xOQTu3-hjOVtQSHgtCw-54-CU5Rg'
 ```
 
 #### Response Example
+
 ```json
+
 ```
 
 ## Admin
+
 > [!NOTE]
 > 관리자 기능의 EndPoint 입니다.
 
@@ -574,31 +599,348 @@ curl --location --request DELETE 'http://localhost:8080/notice/50' \
     <tbody>
         <tr>
             <td rowspan=5><code>/admin</code></td>
-            <td><code></code></td>
-            <td><code></code></td>
-            <td></td>
+            <td><code>GET</code></td>
+            <td><code>/account/list/{role}</code></td>
+            <td>계정리스트 조회</td>
         </tr>
         <tr>
-            <td><code></code></td>
-            <td><code></code></td>
-            <td></td>
+            <td><code>GET</code></td>
+            <td><code>/account/{userId}</code></td>
+            <td>사용자 계정 정보 상세 조회</td>
         </tr>
         <tr>
-            <td><code></code></td>
-            <td><code></code></td>
-            <td></td>
+            <td><code>GET</code></td>
+            <td><code>/account/article/{userId}</code></td>
+            <td>게시물의 상태와 관련없이 해당 사용자가 작성한 모든 게시물을 Page처리해서 반환한다.</td>
         </tr>
         <tr>
-            <td><code></code></td>
-            <td><code></code></td>
-            <td></td>
+            <td><code>GET</code></td>
+            <td><code>/account/reply/{userId}</code></td>
+            <td>댓글의 상태와 관련없이 해당 사용자가 작성한 모든 댓글을 Page처리해서 반환한다.</td>
         </tr>
         <tr>
-            <td><code></code></td>
-            <td><code></code></td>
-            <td></td>
+            <td><code>POST</code></td>
+            <td><code>/register</code></td>
+            <td>관리자 계정 추가.</td>
+        </tr>
+          <tr>
+            <td><code>PUT</code></td>
+            <td><code>/account/status</code></td>
+            <td>계정 상태 변경</td>
         </tr>
     </tbody>
 </table>
 
+### 계정리스트 조회
 
+#### Request Example
+
+```shell
+curl --location 'http://localhost:8080/admin/account/list/USER?page=0&limit=3&userStatus=ACTIVE' \
+--header 'Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiIxIiwiaWF0IjoxNjk3NTMzMjc2LCJleHAiOjE2OTc1NjkyNzYsImlzcyI6Imhvb2traWxsZXIiLCJ0eXBlIjoiQUNDRVNTX1RPS0VOIiwicm9sZSI6IkFETUlOIn0.ys5w2OBBcScP-yWnHn9-_RDgHlvCuQU5Apkp9gK9J0YfZG2Ckueg4B-4Q5xOQTu3-hjOVtQSHgtCw-54-CU5Rg'
+```
+
+#### Response Example
+
+```json
+[
+  {
+    "createAt": "2023-10-17 12:26:27",
+    "updateAt": "2023-10-17 12:26:27",
+    "id": 8,
+    "email": "user1@test.com",
+    "nickName": "사용자1",
+    "createdAt": "2023-10-17T12:26:27.000+00:00"
+  },
+  {
+    "createAt": "2023-10-17 12:26:27",
+    "updateAt": "2023-10-17 12:26:27",
+    "id": 9,
+    "email": "user2@test.com",
+    "nickName": "사용자2",
+    "createdAt": "2023-10-17T12:26:27.000+00:00"
+  },
+  {
+    "createAt": "2023-10-17 12:26:27",
+    "updateAt": "2023-10-17 12:26:27",
+    "id": 10,
+    "email": "user3@test.com",
+    "nickName": "사용자3",
+    "createdAt": "2023-10-17T12:26:27.000+00:00"
+  }
+]
+```
+
+### 사용자 계정 정보 상세 조회
+
+#### Request Example
+
+```shell
+curl --location 'http://localhost:8080/admin/account/16' \
+--header 'Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiIxIiwiaWF0IjoxNjk3NTMzMjc2LCJleHAiOjE2OTc1NjkyNzYsImlzcyI6Imhvb2traWxsZXIiLCJ0eXBlIjoiQUNDRVNTX1RPS0VOIiwicm9sZSI6IkFETUlOIn0.ys5w2OBBcScP-yWnHn9-_RDgHlvCuQU5Apkp9gK9J0YfZG2Ckueg4B-4Q5xOQTu3-hjOVtQSHgtCw-54-CU5Rg' \
+--header 'language: KO'
+```
+
+#### Response Example
+
+```json
+{
+  "id": 16,
+  "email": "user9@test.com",
+  "nickName": "사용자9",
+  "thumbnail": null,
+  "role": "USER",
+  "status": "ACTIVE",
+  "loginType": "DEFAULT"
+}
+```
+
+### 관리자-사용자 게시물 리스트 조회
+
+#### Request Example
+
+```shell
+curl --location 'http://localhost:8080/admin/account/article/1?page=0&limit=3' \
+--header 'Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiIxIiwiaWF0IjoxNjk3NTMzMjc2LCJleHAiOjE2OTc1NjkyNzYsImlzcyI6Imhvb2traWxsZXIiLCJ0eXBlIjoiQUNDRVNTX1RPS0VOIiwicm9sZSI6IkFETUlOIn0.ys5w2OBBcScP-yWnHn9-_RDgHlvCuQU5Apkp9gK9J0YfZG2Ckueg4B-4Q5xOQTu3-hjOVtQSHgtCw-54-CU5Rg' \
+--header 'language: KO'
+```
+
+#### Response Example
+
+```json
+[
+  {
+    "createAt": "2023-10-17 11:26:00",
+    "updateAt": "2023-10-17 11:26:00",
+    "boardId": 1,
+    "articleId": 6,
+    "orgArticleLanguage": "KO",
+    "status": "PUBLIC",
+    "likeCount": 0,
+    "contentLanguage": "KO",
+    "title": "미쯔야~",
+    "content": "<b>사랑해 ~~~~~~~</b>",
+    "createdUser": {
+      "createAt": "2023-10-17 12:29:12",
+      "updateAt": "2023-10-17 12:29:12",
+      "id": 1,
+      "email": "admin@test.com",
+      "password": "$2a$10$dGUjr0mYEzEl55j8J0eJdeGHtPtIYENiQj04hVrscU37bySJl4Bla",
+      "nickName": "관리자",
+      "thumbnail": null,
+      "role": "ADMIN",
+      "oauthInfo": null,
+      "status": "ACTIVE",
+      "loginType": "DEFAULT"
+    },
+    "updatedUser": {
+      "createAt": "2023-10-17 12:29:12",
+      "updateAt": "2023-10-17 12:29:12",
+      "id": 1,
+      "email": "admin@test.com",
+      "password": "$2a$10$dGUjr0mYEzEl55j8J0eJdeGHtPtIYENiQj04hVrscU37bySJl4Bla",
+      "nickName": "관리자",
+      "thumbnail": null,
+      "role": "ADMIN",
+      "oauthInfo": null,
+      "status": "ACTIVE",
+      "loginType": "DEFAULT"
+    }
+  },
+  {
+    "createAt": "2023-10-17 11:25:36",
+    "updateAt": "2023-10-17 11:25:36",
+    "boardId": 3,
+    "articleId": 5,
+    "orgArticleLanguage": "KO",
+    "status": "PUBLIC",
+    "likeCount": 0,
+    "contentLanguage": "KO",
+    "title": "엘라스틴했어요",
+    "content": "<p>배고파요 흑흑흑</p>",
+    "createdUser": {
+      "createAt": "2023-10-17 12:29:12",
+      "updateAt": "2023-10-17 12:29:12",
+      "id": 1,
+      "email": "admin@test.com",
+      "password": "$2a$10$dGUjr0mYEzEl55j8J0eJdeGHtPtIYENiQj04hVrscU37bySJl4Bla",
+      "nickName": "관리자",
+      "thumbnail": null,
+      "role": "ADMIN",
+      "oauthInfo": null,
+      "status": "ACTIVE",
+      "loginType": "DEFAULT"
+    },
+    "updatedUser": {
+      "createAt": "2023-10-17 12:29:12",
+      "updateAt": "2023-10-17 12:29:12",
+      "id": 1,
+      "email": "admin@test.com",
+      "password": "$2a$10$dGUjr0mYEzEl55j8J0eJdeGHtPtIYENiQj04hVrscU37bySJl4Bla",
+      "nickName": "관리자",
+      "thumbnail": null,
+      "role": "ADMIN",
+      "oauthInfo": null,
+      "status": "ACTIVE",
+      "loginType": "DEFAULT"
+    }
+  },
+  {
+    "createAt": "2023-10-17 11:25:20",
+    "updateAt": "2023-10-17 11:25:20",
+    "boardId": 2,
+    "articleId": 4,
+    "orgArticleLanguage": "KO",
+    "status": "PUBLIC",
+    "likeCount": 0,
+    "contentLanguage": "KO",
+    "title": "오리엔탈",
+    "content": "<div>유니티</div>",
+    "createdUser": {
+      "createAt": "2023-10-17 12:29:12",
+      "updateAt": "2023-10-17 12:29:12",
+      "id": 1,
+      "email": "admin@test.com",
+      "password": "$2a$10$dGUjr0mYEzEl55j8J0eJdeGHtPtIYENiQj04hVrscU37bySJl4Bla",
+      "nickName": "관리자",
+      "thumbnail": null,
+      "role": "ADMIN",
+      "oauthInfo": null,
+      "status": "ACTIVE",
+      "loginType": "DEFAULT"
+    },
+    "updatedUser": {
+      "createAt": "2023-10-17 12:29:12",
+      "updateAt": "2023-10-17 12:29:12",
+      "id": 1,
+      "email": "admin@test.com",
+      "password": "$2a$10$dGUjr0mYEzEl55j8J0eJdeGHtPtIYENiQj04hVrscU37bySJl4Bla",
+      "nickName": "관리자",
+      "thumbnail": null,
+      "role": "ADMIN",
+      "oauthInfo": null,
+      "status": "ACTIVE",
+      "loginType": "DEFAULT"
+    }
+  }
+]
+```
+
+### 관리자-사용자 댓글 조회
+
+#### Request Example
+
+```shell
+curl --location 'http://localhost:8080/admin/account/reply/1?page=0&limit=3' \
+--header 'Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiIxIiwiaWF0IjoxNjk3NTMzMjc2LCJleHAiOjE2OTc1NjkyNzYsImlzcyI6Imhvb2traWxsZXIiLCJ0eXBlIjoiQUNDRVNTX1RPS0VOIiwicm9sZSI6IkFETUlOIn0.ys5w2OBBcScP-yWnHn9-_RDgHlvCuQU5Apkp9gK9J0YfZG2Ckueg4B-4Q5xOQTu3-hjOVtQSHgtCw-54-CU5Rg' \
+--header 'language: KO'
+```
+
+#### Response Example
+
+```json
+[
+  {
+    "createAt": "2023-10-17 12:05:33",
+    "updateAt": "2023-10-17 12:05:33",
+    "articleId": 5,
+    "replyId": 8,
+    "orgReplyLanguage": "EN",
+    "createUser": {
+      "createAt": "2023-10-17 12:30:44",
+      "updateAt": "2023-10-17 12:30:44",
+      "id": 1,
+      "email": "admin@test.com",
+      "password": "$2a$10$dGUjr0mYEzEl55j8J0eJdeGHtPtIYENiQj04hVrscU37bySJl4Bla",
+      "nickName": "관리자",
+      "thumbnail": null,
+      "role": "ADMIN",
+      "oauthInfo": null,
+      "status": "ACTIVE",
+      "loginType": "DEFAULT"
+    },
+    "content": "나는 매우 슬프다"
+  },
+  {
+    "createAt": "2023-10-17 12:05:20",
+    "updateAt": "2023-10-17 12:05:20",
+    "articleId": 5,
+    "replyId": 7,
+    "orgReplyLanguage": "KO",
+    "createUser": {
+      "createAt": "2023-10-17 12:30:44",
+      "updateAt": "2023-10-17 12:30:44",
+      "id": 1,
+      "email": "admin@test.com",
+      "password": "$2a$10$dGUjr0mYEzEl55j8J0eJdeGHtPtIYENiQj04hVrscU37bySJl4Bla",
+      "nickName": "관리자",
+      "thumbnail": null,
+      "role": "ADMIN",
+      "oauthInfo": null,
+      "status": "ACTIVE",
+      "loginType": "DEFAULT"
+    },
+    "content": "뿌애애애애애애앵"
+  },
+  {
+    "createAt": "2023-10-17 12:05:00",
+    "updateAt": "2023-10-17 12:05:00",
+    "articleId": 5,
+    "replyId": 6,
+    "orgReplyLanguage": "KO",
+    "createUser": {
+      "createAt": "2023-10-17 12:30:44",
+      "updateAt": "2023-10-17 12:30:44",
+      "id": 1,
+      "email": "admin@test.com",
+      "password": "$2a$10$dGUjr0mYEzEl55j8J0eJdeGHtPtIYENiQj04hVrscU37bySJl4Bla",
+      "nickName": "관리자",
+      "thumbnail": null,
+      "role": "ADMIN",
+      "oauthInfo": null,
+      "status": "ACTIVE",
+      "loginType": "DEFAULT"
+    },
+    "content": "코드싸개가 흑흑흑"
+  }
+]
+```
+
+### 관리자계정 추가
+
+#### Request Example
+
+```shell
+{
+    "email" : "admin1234@test.com",
+    "nickName" : "테스트용 관리자 추가",
+    "password" : "11111112"
+}
+```
+
+#### Response Example
+
+```json
+
+```
+
+### 계정 상태값 변경
+
+#### Request Example
+
+```shell
+curl --location --request PUT 'http://localhost:8080/admin/account/status' \
+--header 'Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiIxIiwiaWF0IjoxNjk3NTMzMjc2LCJleHAiOjE2OTc1NjkyNzYsImlzcyI6Imhvb2traWxsZXIiLCJ0eXBlIjoiQUNDRVNTX1RPS0VOIiwicm9sZSI6IkFETUlOIn0.ys5w2OBBcScP-yWnHn9-_RDgHlvCuQU5Apkp9gK9J0YfZG2Ckueg4B-4Q5xOQTu3-hjOVtQSHgtCw-54-CU5Rg' \
+--header 'language: KO' \
+--header 'Content-Type: application/json' \
+--data '{
+    "userId" : 2,
+    "status" : "DELETE"
+}'
+```
+
+#### Response Example
+
+```json
+
+```
